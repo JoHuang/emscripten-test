@@ -1,0 +1,23 @@
+# 建置輸出
+build/
+
+# CMake 暫存檔
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+*.cmake
+
+# Emscripten 輸出
+*.wasm
+*.js
+*.html.map
+
+# macOS
+.DS_Store
+
+# 編輯器
+.vscode/
+.idea/
+*.swp
+*.swo

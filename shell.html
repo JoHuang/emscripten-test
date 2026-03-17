@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emscripten Fetch Demo</title>
+  <style>
+    body {
+      font-family: monospace;
+      background: #1e1e1e;
+      color: #d4d4d4;
+      padding: 1rem 2rem;
+    }
+    h1 { color: #569cd6; }
+    #output {
+      background: #0d0d0d;
+      border: 1px solid #444;
+      border-radius: 6px;
+      padding: 1rem;
+      min-height: 200px;
+      white-space: pre-wrap;
+      overflow-y: auto;
+      max-height: 80vh;
+    }
+  </style>
+</head>
+<body>
+  <h1>Emscripten Fetch Demo</h1>
+  <p>開啟 DevTools Console 或查看下方輸出：</p>
+  <div id="output"></div>
+
+  <script>
+    // 把 printf 輸出同時顯示在頁面上
+    var outputDiv = document.getElementById('output');
+    var Module = {
+      print: function(text) {
+        console.log(text);
+        outputDiv.textContent += text + '\n';
+      },
+      printErr: function(text) {
+        console.error(text);
+        outputDiv.textContent += '[ERR] ' + text + '\n';
+      },
+      onRuntimeInitialized: function() {
+        outputDiv.textContent += '--- WASM 執行環境已就緒 ---\n';
+      }
+    };
+  </script>
+
+  {{{ SCRIPT }}}
+</body>
+</html>
